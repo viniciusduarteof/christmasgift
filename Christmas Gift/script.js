@@ -1,3 +1,62 @@
+document.body.classList.add("is-locked");
+
+const pinForm = document.querySelector("#pin-form");
+const pinInput = document.querySelector("#pin-input");
+const pinGate = document.querySelector(".pin-gate");
+const pinCard = document.querySelector(".pin-card");
+const pinError = document.querySelector("#pin-error");
+const pinDigits = [...document.querySelectorAll(".pin-digits span")];
+const lockedSections = [
+  document.querySelector(".site-header"),
+  document.querySelector("main"),
+  document.querySelector(".site-footer")
+];
+
+function updatePinDigits() {
+  const activeIndex = pinInput.value.length;
+  const isFocused = document.activeElement === pinInput;
+
+  pinDigits.forEach((digit, index) => {
+    digit.classList.toggle("is-filled", index < pinInput.value.length);
+    digit.classList.toggle("is-active", isFocused && index === activeIndex);
+  });
+}
+
+pinInput.addEventListener("focus", updatePinDigits);
+pinInput.addEventListener("blur", updatePinDigits);
+
+pinInput.addEventListener("input", () => {
+  const numericPin = pinInput.value.replace(/\D/g, "").slice(0, 6);
+  if (pinInput.value !== numericPin) pinInput.value = numericPin;
+  pinError.textContent = "";
+  pinCard.classList.remove("is-invalid");
+  updatePinDigits();
+});
+
+pinForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (pinInput.value !== "030626") {
+    pinError.textContent = "Esse PIN não é esse, meu amor. Tente mais uma vez.";
+    pinCard.classList.remove("is-invalid");
+    window.requestAnimationFrame(() => pinCard.classList.add("is-invalid"));
+    pinInput.value = "";
+    updatePinDigits();
+    pinInput.focus();
+    return;
+  }
+
+  document.body.classList.remove("is-locked");
+  lockedSections.forEach((section) => {
+    section.removeAttribute("aria-hidden");
+    section.removeAttribute("inert");
+  });
+  pinGate.setAttribute("aria-hidden", "true");
+  pinGate.setAttribute("inert", "");
+  pinGate.classList.add("is-unlocking");
+  window.setTimeout(() => pinGate.remove(), 600);
+});
+
 const memoryBelt = document.querySelector(".memory-belt");
 const photoFiles = Array.from({ length: 16 }, (_, index) =>
   `assets/photos/casal-${String(index + 1).padStart(2, "0")}.jpg`

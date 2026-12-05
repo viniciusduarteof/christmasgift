@@ -12,14 +12,49 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="is-locked">
   <div class="page-glow" aria-hidden="true"></div>
   <div class="string-lights" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
 
-  <header class="site-header">
+  <section class="pin-gate" aria-labelledby="pin-title">
+    <div class="pin-card">
+      <div class="pin-decoration" aria-hidden="true">
+        <span class="pin-star pin-star-one">✦</span>
+        <span class="pin-star pin-star-two">✧</span>
+        <span class="pin-heart">♥</span>
+      </div>
+      <h1 id="pin-title">Uma surpresa<br><em>só nossa.</em></h1>
+
+      <form class="pin-form" id="pin-form">
+        <label class="pin-label" for="pin-input">Digite o PIN</label>
+        <div class="pin-input-wrap">
+          <div class="pin-digits" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <input
+            class="pin-input"
+            id="pin-input"
+            name="pin"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            aria-label="PIN de seis dígitos"
+            aria-describedby="pin-error"
+            required
+          >
+        </div>
+        <p class="pin-error" id="pin-error" role="alert" aria-live="polite"></p>
+        <button class="pin-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <header class="site-header" aria-hidden="true" inert>
     <a class="brand" href="#inicio" aria-label="Feliz Natal, meu amor! — início">
       <span class="brand-tree" aria-hidden="true">
         <span class="tree-star">✦</span><span class="tree-layer tree-layer-one"></span>
@@ -31,7 +66,7 @@
 
   </header>
 
-  <main id="inicio">
+  <main id="inicio" aria-hidden="true" inert>
     <section class="hero section-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-star">✳</span> Nosso segundo Natal juntos</p>
@@ -100,7 +135,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-hidden="true" inert>
     <p>Feito por Vinícius Duarte usando HTML, CSS, JavaScript, Google Fonts e com apoio de IA em cerca de 90% do processo, sob minha direção e revisão final.</p>
     <p>Copyright © 2026 | Todos os direitos reservados.</p>
   </footer>
