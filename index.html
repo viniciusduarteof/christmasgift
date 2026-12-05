@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e10">
+  <meta name="description" content="Um Natal especial para a pessoa mais especial da minha vida.">
+  <title>Feliz Natal, meu amor!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="is-locked">
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="string-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <section class="pin-gate" aria-labelledby="pin-title">
+    <div class="pin-card">
+      <div class="pin-decoration" aria-hidden="true">
+        <span class="pin-star pin-star-one">✦</span>
+        <span class="pin-star pin-star-two">✧</span>
+        <span class="pin-heart">♥</span>
+      </div>
+      <h1 id="pin-title">Uma surpresa<br><em>só nossa.</em></h1>
+
+      <form class="pin-form" id="pin-form">
+        <label class="pin-label" for="pin-input">Digite o PIN</label>
+        <div class="pin-input-wrap">
+          <div class="pin-digits" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <input
+            class="pin-input"
+            id="pin-input"
+            name="pin"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            aria-label="PIN de seis dígitos"
+            aria-describedby="pin-error"
+            required
+          >
+        </div>
+        <p class="pin-error" id="pin-error" role="alert" aria-live="polite"></p>
+        <button class="pin-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <header class="site-header" aria-hidden="true" inert>
+    <a class="brand" href="#inicio" aria-label="Feliz Natal, meu amor! — início">
+      <span class="brand-tree" aria-hidden="true">
+        <span class="tree-star">✦</span><span class="tree-layer tree-layer-one"></span>
+        <span class="tree-layer tree-layer-two"></span><span class="tree-layer tree-layer-three"></span>
+        <span class="tree-trunk"></span>
+      </span>
+      <span class="brand-name">Feliz Natal,<br><em>meu amor!</em></span>
+    </a>
+
+  </header>
+
+  <main id="inicio" aria-hidden="true" inert>
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star">✳</span> Nosso segundo Natal juntos</p>
+        <h1 id="hero-title">Meu melhor<br>presente é <span>você.</span></h1>
+        <p class="hero-message">Que a magia do Natal abrace a gente hoje e em todos os nossos amanhãs.</p>
+        <span class="hero-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="hero-sparkle sparkle-two" aria-hidden="true">✧</span>
+      </div>
+
+        <div class="hero-art" aria-label="Foto principal de vocês dois juntos">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <span class="hero-star star-a" aria-hidden="true">✦</span>
+        <span class="hero-star star-b" aria-hidden="true">✧</span>
+        <span class="hero-star star-c" aria-hidden="true">✳</span>
+        <div class="portrait-card">
+          <div class="portrait-topline" aria-hidden="true"><span>♥</span></div>
+          <div class="couple-avatar">
+            <img class="hero-photo" src="assets/foto-principal.jpg" alt="Vocês dois juntos em uma selfie" width="1024" height="768" fetchpriority="high">
+          </div>
+          <span class="portrait-tape" aria-hidden="true"></span>
+        </div>
+        <div class="floating-gift gift-one" aria-hidden="true">🎁</div>
+        <div class="floating-gift gift-two" aria-hidden="true">🍬</div>
+      </div>
+      <a class="scroll-hint" href="#momentos" aria-label="Role para ver nossas fotos"><span></span></a>
+    </section>
+
+    <section class="memories section-shell" id="momentos" aria-labelledby="memories-title">
+      <div class="section-heading">
+        <h2 id="memories-title">Nossos momentos<span>.</span></h2>
+      </div>
+
+      <div class="memory-window" role="img" aria-label="Fotos de vocês dois juntos passando na horizontal e na vertical">
+        <div class="memory-belt" aria-hidden="true"></div>
+        <div class="gallery-vignette" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="letter-experience section-shell" aria-label="Uma carta para o seu amor">
+      <p class="section-kicker">Guardei uma surpresa para você!</p>
+      <button class="envelope-button" type="button" aria-expanded="false" aria-controls="carta">
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-paper"></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-seal">♥</span>
+        </span>
+        <span class="envelope-instruction">Toque no envelope para abrir</span>
+      </button>
+
+      <article class="letter-paper" id="carta" aria-label="Carta editável" aria-hidden="true">
+        <div class="paper-heading">
+          <span>PARA O MEU AMOR</span>
+          <span aria-hidden="true">✦</span>
+        </div>
+        <div class="letter-message">
+          <p>Meu amor,<br><br></p>
+          <p>          Neste Natal, quero te dizer o quanto você me faz bem e o quanto sou feliz por ter você ao meu lado. Sem dúvidas, o melhor presente que a vida poderia ter me dado é você.</p>
+          <p>          Este é o nosso segundo Natal juntos, e é incrível perceber o quanto meu amor por você cresceu desde o primeiro. Tudo o que vivemos, cada momento compartilhado, principalmente os felizes, mas também aqueles mais difíceis, contribuiu para fortalecer ainda mais o que sentimos um pelo outro. Afinal, independentemente das situações que enfrentamos, sempre encontramos uma maneira de nos entender, nos perdoar e continuar escolhendo um ao outro.</p>
+          <p>          Sou muito grato por ter você na minha vida. Você é uma das maiores felicidades que tenho, e espero que ainda possamos compartilhar muitos outros Natais, construindo novas lembranças e fortalecendo cada vez mais o nosso amor. Eu te amo muito, minha princesa! ∞</p>
+          <p>          Com muito carinho,<br>          Vinícius.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-hidden="true" inert>
+    <p>Feito por Vinícius Duarte usando HTML, CSS, JavaScript, Google Fonts e com apoio de IA em cerca de 90% do processo, sob minha direção e revisão final.</p>
+    <p>Copyright © 2026 | Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
