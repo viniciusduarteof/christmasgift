@@ -107,7 +107,8 @@ function updateColumnLoopDistances() {
   memoryBelt.querySelectorAll(".memory-column").forEach((column) => {
     const firstCard = column.querySelector(".memory-card");
     const gap = Number.parseFloat(window.getComputedStyle(column).rowGap);
-    const loopDistance = (firstCard.getBoundingClientRect().height + gap) * 4;
+    const photoCount = column.querySelectorAll(".memory-card").length - 1;
+    const loopDistance = (firstCard.getBoundingClientRect().height + gap) * photoCount;
     column.style.setProperty("--column-loop-end", `${-loopDistance}px`);
   });
 }
