@@ -58,9 +58,12 @@ pinForm.addEventListener("submit", (event) => {
 });
 
 const memoryBelt = document.querySelector(".memory-belt");
-const photoFiles = Array.from({ length: 16 }, (_, index) =>
-  `assets/photos/casal-${String(index + 1).padStart(2, "0")}.jpg`
-);
+const photoFiles = [
+  ...Array.from({ length: 16 }, (_, index) =>
+    `assets/photos/casal-${String(index + 1).padStart(2, "0")}.jpg`
+  ),
+  "assets/photos/casal-17.jpeg"
+];
 
 function createMemorySet() {
   const memorySet = document.createElement("div");
